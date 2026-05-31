@@ -1,12 +1,34 @@
 import { HardhatUserConfig } from "hardhat/config";
 import "@nomicfoundation/hardhat-toolbox";
 import "@nomiclabs/hardhat-vyper";
-import { version } from "hardhat";
 
 const config: HardhatUserConfig = {
   solidity: "0.8.28",
   vyper: {
     version: "0.3.0",
+  },
+  networks: {
+    kairos: {
+      url: "https://public-en-kairos.node.kaia.io",
+      accounts: [
+        "0x9e08e1ea51f83ee64885894c5bdc0840a0b032b5fda1fdd256eaf2ffa368a605",
+      ],
+    },
+  },
+  etherscan: {
+    apiKey: {
+      kairos: "unnecessary",
+    },
+    customChains: [
+      {
+        network: "kairos",
+        chainId: 1001,
+        urls: {
+          apiURL: "https://compiler-api-v2.kaiascan.io/kairos/hardhat-verify",
+          browserURL: "https://kairos.kaiascan.io",
+        },
+      },
+    ],
   },
 };
 
